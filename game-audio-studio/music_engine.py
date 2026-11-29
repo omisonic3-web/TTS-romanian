@@ -87,7 +87,7 @@ def _make_composition(bpm: int, bars: int, key: str, scale_name: str,
         elif style == "Calm":
             positions = (0, 1.5, 3)
         elif style == "Retro Game":
-            positions = tuple(range(8))
+            positions = tuple(index * 0.5 for index in range(8))
         elif style == "Cinematic":
             positions = (0, 1, 2, 3)
         else:
