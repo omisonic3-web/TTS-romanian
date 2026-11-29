@@ -54,7 +54,7 @@ class GameAudioStudio:
 
         ttk.Label(panel, text="Tip sunet").grid(row=1, column=0, sticky="w", pady=7)
         self.kind = tk.StringVar(value="Coin / colectare")
-        ttk.Combobox(panel, textvariable=self.kind, values=list(SOUND_TYPES.keys()), state="readonly", width= thirty()).grid(row=1, column=1, sticky="ew", pady=7)
+        ttk.Combobox(panel, textvariable=self.kind, values=list(SOUND_TYPES.keys()), state="readonly", width=32).grid(row=1, column=1, sticky="ew", pady=7)
 
         ttk.Label(panel, text="Durată (secunde)").grid(row=2, column=0, sticky="w", pady=7)
         self.duration = tk.DoubleVar(value=1.5)
@@ -102,7 +102,7 @@ class GameAudioStudio:
                 result = generate_sound(target, sound_key, duration, intensity)
                 self.root.after(0, lambda: self._done(result))
             except Exception as exc:  # show worker errors in the GUI
-                self.root.after(0, lambda: self._error(str(exc)))
+                self.root.after(0, lambda error=str(exc): self._error(error))
 
         threading.Thread(target=task, daemon=True).start()
 
