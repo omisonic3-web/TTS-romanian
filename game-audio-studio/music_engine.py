@@ -153,7 +153,7 @@ def _render_wav(path: Path, events: list[tuple[float, int, int, int]],
                     active.pop(note, None)
                 for note, velocity in starts.get(frame, ()):
                     freq = 440.0 * (2.0 ** ((note - 69) / 12.0))
-                    active[note] = (freq, velocity, 0.0)
+                    active[note] = (freq, velocity, frame / SAMPLE_RATE)
                 t = frame / SAMPLE_RATE
                 mixed = 0.0
                 for note, (freq, velocity, _) in tuple(active.items()):
